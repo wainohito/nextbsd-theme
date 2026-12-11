@@ -32,6 +32,7 @@
 #import "NBHelpMenu.h"
 #import "NBLocalize.h"
 #import <GNUstepGUI/GSTheme.h>
+#import <GNUstepBase/GSLocale.h>
 
 /* What these items carry as their represented object, to find them. */
 static NSString *const NBHelpItemTag = @"org.nextbsd.HelpMenuItem";
@@ -193,14 +194,27 @@ NBHelpFile(NSString *book, NSString *file)
                        stringArrayForKey: @"NSLanguages"] objectEnumerator];
   NSString *lang;
 
-  while ((lang = [e nextObject]) != nil && ![lang isEqual: @"English"])
+  /* NSLanguages may hold names (Japanese) or codes (ja, ja_JP), as
+     Language & Region writes them; the folders are named by name. */
+  while ((lang = [e nextObject]) != nil)
     {
-      NSString *p = [[book stringByAppendingPathComponent:
-                             [lang stringByAppendingPathExtension: @"lproj"]]
-                      stringByAppendingPathComponent: file];
+      NSMutableArray *names = [NSMutableArray arrayWithObject: lang];
+      NSEnumerator *n;
+      NSString *name;
 
-      if ([fm fileExistsAtPath: p])
-        return p;
+      [names addObjectsFromArray: GSLanguagesFromLocale(lang)];
+      if ([names containsObject: @"English"])
+        break;
+      n = [names objectEnumerator];
+      while ((name = [n nextObject]) != nil)
+        {
+          NSString *p = [[book stringByAppendingPathComponent:
+                                 [name stringByAppendingPathExtension: @"lproj"]]
+                          stringByAppendingPathComponent: file];
+
+          if ([fm fileExistsAtPath: p])
+            return p;
+        }
     }
   return [book stringByAppendingPathComponent: file];
 }
