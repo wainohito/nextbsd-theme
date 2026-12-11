@@ -1,0 +1,54 @@
+/* NextBSD.m:990 */
+"Log Out %@…" = "%@ をログアウト...";
+
+/* NextBSD.m:993 */
+"Restart…" = "再起動...";
+
+/* NextBSD.m:995 */
+"Shut Down…" = "電源オフ...";
+
+/* NextBSD.m:1058 */
+"Your apps will quit, and any unsaved changes will be lost." = "アプリケーションは終了し、保存していない変更は失われます。";
+
+/* NextBSD.m:1059 */
+"Cancel" = "キャンセル";
+
+/* NextBSD.m:1063 */
+"The login window didn’t answer, so nothing was done." = "ログインウインドウが応答しなかったため、何もしませんでした。";
+
+/* NextBSD.m:1070 */
+"Log out %@?" = "%@ をログアウトしますか?";
+
+/* NextBSD.m:1073 */
+"Log Out" = "ログアウト";
+
+/* NextBSD.m:1078 */
+"Restart now?" = "今すぐ再起動しますか?";
+
+/* NextBSD.m:1078 */
+"Restart" = "再起動";
+
+/* NextBSD.m:1083 */
+"Shut down now?" = "今すぐ電源オフにしますか?";
+
+/* NextBSD.m:1083 */
+"Shut Down" = "電源オフ";
+
+/* NBHelpMenu.m:77, NBHelpMenu.m:267, NBHelpMenu.m:1069, NBHelpMenu.m:1070 */
+"Help" = "ヘルプ";
+
+/* NBHelpMenu.m:311, NBHelpMenu.m:476, NBHelpMenu.m:988, NBHelpMenu.m:1023 */
+"%@ Help" = "%@ ヘルプ";
+
+/* NBHelpMenu.m:387, NBHelpMenu.m:1077 */
+"Search" = "検索";
+
+/* NBHelpMenu.m:479, NBHelpMenu.m:1083 */
+"NextBSD Help" = "NextBSD ヘルプ";
+
+/* NBHelpMenu.m:482, NBHelpMenu.m:1085 */
+"Keyboard Shortcuts" = "キーボードショートカット";
+
+/* NBHelpMenu.m:567 */
+"Show all results for “%@”" = "「%@」の検索結果をすべて表示";
+
