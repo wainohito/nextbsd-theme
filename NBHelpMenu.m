@@ -183,14 +183,37 @@ NBTagAttributes(NSString *s)
   return d;
 }
 
+/* A book's file in the user's language (Book.help/Japanese.lproj/file),
+   else the English one; as Help.app's HPBook does. */
+static NSString *
+NBHelpFile(NSString *book, NSString *file)
+{
+  NSFileManager *fm = [NSFileManager defaultManager];
+  NSEnumerator *e = [[[NSUserDefaults standardUserDefaults]
+                       stringArrayForKey: @"NSLanguages"] objectEnumerator];
+  NSString *lang;
+
+  while ((lang = [e nextObject]) != nil && ![lang isEqual: @"English"])
+    {
+      NSString *p = [[book stringByAppendingPathComponent:
+                             [lang stringByAppendingPathExtension: @"lproj"]]
+                      stringByAppendingPathComponent: file];
+
+      if ([fm fileExistsAtPath: p])
+        return p;
+    }
+  return [book stringByAppendingPathComponent: file];
+}
+
 /* The topics in one XLP file, and in the files it includes: each a
    dictionary of title, id and keywords. */
 static void
 NBScanXLP(NSString *book, NSString *file, NSMutableArray *topics,
           NSString **title, int depth)
 {
-  NSString *s = [NSString stringWithContentsOfFile:
-                   [book stringByAppendingPathComponent: file]];
+  NSString *s = [NSString stringWithContentsOfFile: NBHelpFile(book, file)
+                                          encoding: NSUTF8StringEncoding
+                                             error: NULL];
   NSUInteger pos = 0, n;
 
   if (s == nil || depth > 6)
