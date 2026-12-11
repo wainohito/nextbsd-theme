@@ -30,6 +30,7 @@
  */
 
 #import "NBHelpMenu.h"
+#import "NBLocalize.h"
 #import <GNUstepGUI/GSTheme.h>
 
 /* What these items carry as their represented object, to find them. */
@@ -307,7 +308,7 @@ NBHelpBooks(void)
           [seen addObject: name];
           NBScanXLP(p, @"main.xlp", topics, &title, 0);
           if (title == nil)
-            title = [NSString stringWithFormat: @"%@ Help", name];
+            title = [NSString stringWithFormat: NBThemeString(@"%@ Help"), name];
           [books addObject: [NSDictionary dictionaryWithObjectsAndKeys:
             name, @"name", title, @"title", p, @"path", topics, @"topics",
             nil]];
@@ -383,7 +384,7 @@ static const CGFloat NBPad = 8, NBFieldH = 30, NBResultH = 30, NBItemH = 28;
       [field setDelegate: (id)self];
       [field setTarget: self];
       [field setAction: @selector(choose:)];
-      [[field cell] setPlaceholderString: @"Search"];
+      [[field cell] setPlaceholderString: NBThemeString(@"Search")];
       [[field cell] setScrollable: YES];
       [field setFont: [NSFont systemFontOfSize: 13]];
       [self addSubview: field];
@@ -472,13 +473,13 @@ NBCollectCommands(NSMenu *menu, NSString *path, NSMutableArray *out)
   if (book != nil)
     [items addObject: [NSArray arrayWithObjects:
       [NSNumber numberWithInt: NBRowItem],
-      [NSString stringWithFormat: @"%@ Help", NBAppName()], @"",
+      [NSString stringWithFormat: NBThemeString(@"%@ Help"), NBAppName()], @"",
       [NSArray arrayWithObjects: book, @"", nil], nil]];
   [items addObject: [NSArray arrayWithObjects:
-    [NSNumber numberWithInt: NBRowItem], @"NextBSD Help", @"",
+    [NSNumber numberWithInt: NBRowItem], NBThemeString(@"NextBSD Help"), @"",
     [NSArray arrayWithObjects: @"NextBSD", @"", nil], nil]];
   [items addObject: [NSArray arrayWithObjects:
-    [NSNumber numberWithInt: NBRowItem], @"Keyboard Shortcuts", @"",
+    [NSNumber numberWithInt: NBRowItem], NBThemeString(@"Keyboard Shortcuts"), @"",
     [NSArray arrayWithObjects: @"NextBSD", @"keyboard-shortcuts", nil], nil]];
 }
 
@@ -563,7 +564,7 @@ NBMatches(NSString *text, NSArray *words)
           }
       [results addObject: [NSArray arrayWithObjects:
         [NSNumber numberWithInt: NBRowAll],
-        [NSString stringWithFormat: @"Show all results for “%@”", q],
+        [NSString stringWithFormat: NBThemeString(@"Show all results for “%@”"), q],
         @"", q, nil]];
     }
   selected = [results count] > 1 ? 0 : -1;
@@ -849,6 +850,17 @@ NBMatches(NSString *text, NSArray *words)
 
 /* ---- the menu ---------------------------------------------------------- */
 
+/* An app's Help menu, in English or in the app's or the theme's language. */
+static BOOL
+NBIsHelpTitle(NSString *title)
+{
+  return [title isEqual: @"Help"]
+    || [title isEqual: NBThemeString(@"Help")]
+    || [title isEqual: [[NSBundle mainBundle] localizedStringForKey: @"Help"
+                                                              value: @"Help"
+                                                              table: nil]];
+}
+
 @implementation NBHelpMenu
 
 + (NBHelpMenu *) target
@@ -871,7 +883,7 @@ NBHelpIndex(NSMenu *menu, BOOL horizontal)
   NSInteger i;
 
   for (i = [menu numberOfItems] - 1; i >= first; i--)
-    if ([[[menu itemAtIndex: i] title] isEqual: @"Help"])
+    if (NBIsHelpTitle([[menu itemAtIndex: i] title]))
       return i;
   return -1;
 }
@@ -982,9 +994,9 @@ NBIsOwnHelpItem(NSMenuItem *it)
     return YES;
   if ([[it keyEquivalent] isEqual: @"?"])
     return YES;
-  return [t isEqual: @"Help"] || [t isEqual: @"Help..."]
+  return NBIsHelpTitle(t) || [t isEqual: @"Help..."]
     || [t isEqual: @"Help\u2026"]
-    || [t isEqual: [NSString stringWithFormat: @"%@ Help", NBAppName()]];
+    || [t isEqual: [NSString stringWithFormat: NBThemeString(@"%@ Help"), NBAppName()]];
 }
 
 /* An app's own Help items go, wherever they are (Terminal's Terminal
@@ -1019,7 +1031,7 @@ NBRemoveOwnHelpItems(NSMenu *menu, NSMenu *help)
     ? [menu indexOfItemWithTitle: NBAppName()] + 1 : 0;
   NSMenu *help = nil;
   NSString *book = NBAppBook();
-  NSString *bookTitle = [NSString stringWithFormat: @"%@ Help", NBAppName()];
+  NSString *bookTitle = [NSString stringWithFormat: NBThemeString(@"%@ Help"), NBAppName()];
   NSMenuItem *search;
   BOOL isHelp = [[[NSProcessInfo processInfo] processName]
                   isEqual: @"Help"];
@@ -1033,7 +1045,7 @@ NBRemoveOwnHelpItems(NSMenu *menu, NSMenu *help)
     {
       NSMenuItem *it = [menu itemAtIndex: i];
 
-      if ([[it title] isEqual: @"Help"] && [it submenu] != nil)
+      if (NBIsHelpTitle([it title]) && [it submenu] != nil)
         {
           help = [it submenu];
           break;
@@ -1043,7 +1055,7 @@ NBRemoveOwnHelpItems(NSMenu *menu, NSMenu *help)
     {
       NSMenuItem *it = [menu itemAtIndex: i];
 
-      if ([[it title] isEqual: @"Help"] && [it submenu] != help)
+      if (NBIsHelpTitle([it title]) && [it submenu] != help)
         [menu removeItemAtIndex: i];
     }
   if (help == nil)
@@ -1065,23 +1077,23 @@ NBRemoveOwnHelpItems(NSMenu *menu, NSMenu *help)
                 break;
               }
           }
-      help = AUTORELEASE([[NSMenu alloc] initWithTitle: @"Help"]);
-      [[menu insertItemWithTitle: @"Help" action: NULL keyEquivalent: @""
+      help = AUTORELEASE([[NSMenu alloc] initWithTitle: NBThemeString(@"Help")]);
+      [[menu insertItemWithTitle: NBThemeString(@"Help") action: NULL keyEquivalent: @""
                          atIndex: where] setSubmenu: help];
     }
   /* Everything in it goes: ours from before, and the app's own. */
   for (i = [help numberOfItems] - 1; i >= 0; i--)
     [help removeItemAtIndex: i];
   NBRemoveOwnHelpItems(menu, help);
-  search = NBItem(@"Search", @selector(searchHelp:), @"?", NBHelpSearchTag);
+  search = NBItem(NBThemeString(@"Search"), @selector(searchHelp:), @"?", NBHelpSearchTag);
   [search setImage: NBMagnifier()];
   [help addItem: search];
   if (book != nil)
     [help addItem: NBItem(bookTitle, @selector(appHelp:), @"",
                           NBHelpItemTag)];
-  [help addItem: NBItem(@"NextBSD Help", @selector(nextbsdHelp:), @"",
+  [help addItem: NBItem(NBThemeString(@"NextBSD Help"), @selector(nextbsdHelp:), @"",
                         NBHelpItemTag)];
-  [help addItem: NBItem(@"Keyboard Shortcuts",
+  [help addItem: NBItem(NBThemeString(@"Keyboard Shortcuts"),
                         @selector(keyboardShortcuts:), @"",
                         NBHelpItemTag)];
 }
