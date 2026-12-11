@@ -34,21 +34,21 @@
 /* NextBSD.m:1083 */
 "Shut Down" = "Shut Down";
 
-/* NBHelpMenu.m:77, NBHelpMenu.m:267, NBHelpMenu.m:1069, NBHelpMenu.m:1070 */
-"Help" = "Help";
-
-/* NBHelpMenu.m:311, NBHelpMenu.m:476, NBHelpMenu.m:988, NBHelpMenu.m:1023 */
+/* NBHelpMenu.m:311, NBHelpMenu.m:476, NBHelpMenu.m:999, NBHelpMenu.m:1034 */
 "%@ Help" = "%@ Help";
 
-/* NBHelpMenu.m:387, NBHelpMenu.m:1077 */
+/* NBHelpMenu.m:387, NBHelpMenu.m:1088 */
 "Search" = "Search";
 
-/* NBHelpMenu.m:479, NBHelpMenu.m:1083 */
+/* NBHelpMenu.m:479, NBHelpMenu.m:1094 */
 "NextBSD Help" = "NextBSD Help";
 
-/* NBHelpMenu.m:482, NBHelpMenu.m:1085 */
+/* NBHelpMenu.m:482, NBHelpMenu.m:1096 */
 "Keyboard Shortcuts" = "Keyboard Shortcuts";
 
 /* NBHelpMenu.m:567 */
 "Show all results for “%@”" = "Show all results for “%@”";
+
+/* NBHelpMenu.m:858, NBHelpMenu.m:1080, NBHelpMenu.m:1081 */
+"Help" = "Help";
 
